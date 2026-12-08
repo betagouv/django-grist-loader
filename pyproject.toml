@@ -47,7 +47,7 @@ devel = [
     "ruff",
 ]
 test = [
-    "coverage[toml]",
+    "coverage",
     "pytest",
     "pytest-django",
     "pytest-factoryboy",
@@ -59,12 +59,6 @@ django61 = [ "django>=6.1,<6.2; python_version>='3.12'" ]
 [tool.coverage.run]
 branch = true
 parallel = true
-source = [
-    "grist_loader",
-    "tests",
-]
-
-[tool.coverage.paths]
 source = [
     "src",
 ]
@@ -82,7 +76,11 @@ conflicts = [
 ]
 
 [tool.pytest.ini_options]
+pythonpath = [
+  "."
+]
 addopts = """\
+    --import-mode=importlib
     --strict-config
     --strict-markers
     --ds=tests.settings

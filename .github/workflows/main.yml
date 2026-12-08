@@ -39,13 +39,13 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Run tests
-        run: uv run --group=test --group=django${{ matrix.django-version }} -m coverage run -m pytest tests
+        run: uv run --group=test --group=django${{ matrix.django-version }} coverage run -m pytest
 
       - name: Upload coverage data
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # 7.0.2
         with:
           name: coverage-data-${{ matrix.python-version }}-${{ matrix.django-version }}
-          path: '${{ github.workspace }}/.coverage.*'
+          path: .coverage.*
           include-hidden-files: true
           if-no-files-found: error
 
@@ -60,29 +60,18 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
 
       - name: Install dependencies
-        run: uv pip install --system coverage[toml]
+        run: uv tool install coverage
 
       - name: Download data
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # 8.0.2
         with:
-          path: ${{ github.workspace }}
           pattern: coverage-data-*
           merge-multiple: true
 
-      - name: Combine coverage
+      - name: Combine coverage and report
         run: |
-          python -m coverage combine
-          python -m coverage html --skip-covered --skip-empty
-          python -m coverage report
-          echo "## Coverage summary" >> $GITHUB_STEP_SUMMARY
-          python -m coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
-
-      - name: Upload HTML report
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # 7.0.2
-        with:
-          name: html-report
-          path: htmlcov
+          coverage combine
+          coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
 
   release:
     needs: [ coverage ]
