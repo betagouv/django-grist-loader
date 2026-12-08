@@ -4,6 +4,6 @@
 .python-version
 /.coverage
 /.coverage.*
-/.tox
 /build/
 /dist/
+/uv.lock

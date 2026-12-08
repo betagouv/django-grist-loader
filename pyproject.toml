@@ -19,25 +19,25 @@ authors = [
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
-    "Framework :: Django :: 4.2",
-    "Framework :: Django :: 5.0",
-    "Framework :: Django :: 5.1",
     "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Implementation :: CPython",
 ]
 urls.Source = "https://github.com/betagouv/django-grist-loader"
 
 dependencies = [
-    "django >=4.2,<6",
+    "django >=5.2",
     "psycopg[binary] >=3.2,<4",
     "pygrister ~= 0.6",
 ]
@@ -47,25 +47,18 @@ devel = [
     "ruff",
 ]
 test = [
-    "coverage[toml]",
+    "coverage",
     "pytest",
     "pytest-django",
     "pytest-factoryboy",
 ]
-django42 = ["django>=4.2,<5; python_version>='3.10'"]
-django50 = ["django>=5.0,<5.1; python_version>='3.10'"]
-django51 = ["django>=5.1,<5.2; python_version>='3.10'"]
-django52 = ["django>=5.2,<6; python_version>='3.10'"]
+django52 = [ "django>=5.2,<6" ]
+django60 = [ "django>=6,<6.1; python_version>='3.12'" ]
+django61 = [ "django>=6.1,<6.2; python_version>='3.12'" ]
 
 [tool.coverage.run]
 branch = true
 parallel = true
-source = [
-    "grist_loader",
-    "tests",
-]
-
-[tool.coverage.paths]
 source = [
     "src",
 ]
@@ -76,15 +69,18 @@ show_missing = true
 [tool.uv]
 conflicts = [
     [
-        { group = "django42" },
-        { group = "django50" },
-        { group = "django51" },
         { group = "django52" },
+        { group = "django60" },
+        { group = "django61" },
     ],
 ]
 
 [tool.pytest.ini_options]
+pythonpath = [
+  "."
+]
 addopts = """\
+    --import-mode=importlib
     --strict-config
     --strict-markers
     --ds=tests.settings
